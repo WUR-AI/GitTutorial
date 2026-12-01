@@ -1,0 +1,8 @@
+/* Title slide: white title on the left, next to the background image */
+#title-slide {
+  text-align: left;
+}
+#title-slide .title {
+  color: #ffffff;
+  max-width: 50%;
+}

@@ -1,0 +1,3 @@
+# shares.txt is edited by everyone; always use LF line endings, so that
+# editors on Windows cannot change every line and cause a conflict on the whole file.
+shares.txt text eol=lf

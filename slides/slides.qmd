@@ -1,0 +1,168 @@
+---
+title: "Let's Git Together"
+title-slide-attributes:
+  data-background-color: "#1c586a"
+  data-background-image: images/title.png
+  data-background-size: contain
+  data-background-position: right
+format:
+  revealjs:
+    slide-number: true
+    transition: fade
+    code-overflow: wrap
+    code-line-numbers: false
+    auto-stretch: false
+    mermaid-format: svg
+    css: styles.css
+mermaid:
+  theme: neutral
+---
+
+## Why Git?
+
+```text
+analysis.py
+analysis_final.py
+analysis_final_v2.py
+analysis_final_really_final.py
+analysis_final_anna.py
+analysis_v2_edited_by_tom.py
+```
+
+- Which version produced which result?
+- Whose changes have been included?
+- How do you go back to the version that worked?
+
+::: notes
+Ask who recognises this folder. With several people, everyone has their own copies and naming. Git keeps one file and a structured history of every change: what, when, who and why.
+:::
+
+## Git fundamentals
+
+```{mermaid}
+%%| fig-width: 10
+%%| fig-height: 1.1
+flowchart LR
+    W["Working directory"] -- "git add" --> S["Staging area"] -- "git commit" --> R["Repository"]
+```
+
+- **Working directory**: the files you are editing
+- **Staging area**: the changes selected for your next commit
+- **Repository**: the recorded history of commits
+
+A **commit** is a snapshot of your project with a message describing the change.
+
+## Exercise 1: Individual version control
+
+Open **exercises/exercise-1.md** and follow the steps.
+
+```bash
+git init
+git status
+git add README.md
+git commit -m "Initialize research project"
+git diff
+git log --oneline
+```
+
+## Branches
+
+```{mermaid}
+%%| fig-width: 8
+%%| fig-height: 3.4
+gitGraph
+    commit id: "Load data"
+    commit id: "Clean data"
+    branch new-model
+    commit id: "Try a new model"
+    commit id: "Tune the model"
+    checkout main
+    commit id: "Fix a typo"
+    merge new-model
+```
+
+A branch is a timeline of commits. Try an idea on a branch, then merge it back into `main`.
+
+::: notes
+Branches let you try an idea without changing the work on main. Merge it back if it works, leave it behind if it doesn't.
+:::
+
+## Exercise 2: Branches
+
+Open **exercises/exercise-2.md** and follow the steps.
+
+```bash
+git switch -c new-idea
+git branch
+git commit -m "Describe method"
+git switch main
+git merge new-idea
+```
+
+## GitHub and collaboration
+
+```{mermaid}
+%%| fig-width: 6.5
+%%| fig-height: 3.3
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
+flowchart TB
+    G[("Shared repository<br>on GitHub")]
+    A["Student A"] <-- "push / pull" --> G
+    B["Student B"] <-- "push / pull" --> G
+    C["Student C"] <-- "push / pull" --> G
+```
+
+`git clone` copies a repository, `git push` sends your commits, `git pull` retrieves others' commits.
+
+## When changes overlap
+
+- **Rejected push**: someone pushed before you. Run `git pull`, then `git push` again.
+- **Merge conflict**: you both changed the same or neighbouring lines.
+
+```text
+<<<<<<< HEAD
+Research question: How does temperature affect growth?
+=======
+Research question: How does light affect growth?
+>>>>>>> 4f2c8e1
+```
+
+Keep what you want, delete the marker lines, then `git add` and `git commit`.
+
+::: notes
+Neither of these is a mistake. They are a normal part of working together. The part above the equals signs is your version, the part below is the other version.
+:::
+
+## Exercise 3: Collaboration
+
+Open **exercises/exercise-3.md** and follow the steps.
+
+```bash
+git clone https://github.com/WUR-AI/GitTutorial.git
+git config pull.rebase false
+nano shares.txt
+git add shares.txt
+git commit -m "Add code 07"
+git pull --no-edit
+git push
+```
+
+Then open **reveal.html** to unlock the mystery artwork.
+
+## Recap
+
+**Edit → Stage → Commit → Synchronize → Push**
+
+```{mermaid}
+%%| fig-width: 10
+%%| fig-height: 0.8
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
+flowchart LR
+    E["Edit files"] --> A["git add"] --> C["git commit"] --> P["git pull"] --> U["git push"]
+```
+
+Next topics: pull requests, `.gitignore`.
+
+## Thanks for reading!
+
+All commands from today are in **CHEATSHEET.md**.
