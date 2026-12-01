@@ -23,11 +23,13 @@ Open the file `shares.txt` in the text editor nano:
 nano shares.txt
 ```
 
-Use the arrow keys to go to the line with your number, for example `07: ...`. Replace the `...` with your code, so that the line looks like this:
+Use the arrow keys to go to the line with **your own number**. Replace the `...` on that line with **the code you received**. For example, if your number is `07`, the line then looks like this:
 
 ```text
 07: 3f9a0c41d27be85e6a11f0c93d4e72b8
 ```
+
+This code is only an example. Use your own code, otherwise the artwork cannot be unlocked.
 
 To paste the code, use **Shift+Insert** in Git Bash, **Cmd+V** on macOS or **Ctrl+Shift+V** on Linux. Leave all other lines as they are. Save the file with **Ctrl+O** followed by **Enter**, and close nano with **Ctrl+X**.
 
