@@ -2,8 +2,6 @@
 
 This repository contains the materials for Let's Git Together, a hands-on tutorial that introduces MSc students at Wageningen University & Research to version control with Git and GitHub. No previous experience with Git is needed.
 
-During the tutorial, students first create and track their own local repository and try out branches. They then work together in this repository: each student adds a code to the shared file `shares.txt`, and once enough codes have been collected, a mystery artwork can be revealed.
-
 ## Getting started
 
 1. Before the tutorial, complete the steps in [PREPARATION.md](PREPARATION.md).
