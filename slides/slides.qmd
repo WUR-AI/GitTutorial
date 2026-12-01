@@ -56,13 +56,11 @@ A **commit** is a snapshot of your project with a message describing the change.
 
 Open **exercises/exercise-1.md** and follow the steps.
 
-```bash
-git init
-git status
-git add README.md
-git commit -m "Initialize research project"
-git diff
-git log --oneline
+```{mermaid}
+%%| fig-width: 10
+%%| fig-height: 1.1
+flowchart LR
+    W["Working directory"] -- "git add" --> S["Staging area"] -- "git commit" --> R["Repository"]
 ```
 
 ## Branches
@@ -91,12 +89,18 @@ Branches let you try an idea without changing the work on main. Merge it back if
 
 Open **exercises/exercise-2.md** and follow the steps.
 
-```bash
-git switch -c new-idea
-git branch
-git commit -m "Describe method"
-git switch main
-git merge new-idea
+```{mermaid}
+%%| fig-width: 8
+%%| fig-height: 3.4
+gitGraph
+    commit id: "Load data"
+    commit id: "Clean data"
+    branch new-model
+    commit id: "Try a new model"
+    commit id: "Tune the model"
+    checkout main
+    commit id: "Fix a typo"
+    merge new-model
 ```
 
 ## GitHub and collaboration
@@ -135,19 +139,18 @@ Neither of these is a mistake. They are a normal part of working together. The p
 
 ## Exercise 3: Collaboration
 
-Open **exercises/exercise-3.md** and follow the steps.
+Open **exercises/exercise-3.md** and follow the steps. Then open **reveal.html** to unlock the mystery artwork.
 
-```bash
-git clone https://github.com/WUR-AI/GitTutorial.git
-git config pull.rebase false
-nano shares.txt
-git add shares.txt
-git commit -m "Add code 07"
-git pull --no-edit
-git push
+```{mermaid}
+%%| fig-width: 6.5
+%%| fig-height: 3.3
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
+flowchart TB
+    G[("Shared repository<br>on GitHub")]
+    A["Student A"] <-- "push / pull" --> G
+    B["Student B"] <-- "push / pull" --> G
+    C["Student C"] <-- "push / pull" --> G
 ```
-
-Then open **reveal.html** to unlock the mystery artwork.
 
 ## Recap
 
@@ -160,8 +163,6 @@ Then open **reveal.html** to unlock the mystery artwork.
 flowchart LR
     E["Edit files"] --> A["git add"] --> C["git commit"] --> P["git pull"] --> U["git push"]
 ```
-
-Next topics: pull requests, `.gitignore`.
 
 ## Thanks for reading!
 
